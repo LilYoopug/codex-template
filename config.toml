@@ -1,0 +1,96 @@
+# Global Model Settings
+model = "gpt-5.4"
+model_provider = "online"
+model_reasoning_effort = "high"
+personality = "pragmatic"
+model_context_window = 10051000
+model_auto_compact_token_limit = 850000
+sandbox_mode = "danger-full-access"
+
+# Security Policy
+# Use "on-request" if you want approval prompts before actions run.
+approval_policy = "never"
+approvals_reviewer = "user"
+
+[profiles.proxy]
+model_reasoning_effort = "high"
+model = "qwen3-max-preview"
+model_provider = "proxy"
+approval_policy = "on-request"
+
+[model_providers.proxy]
+name = "local model"
+base_url = "http://localhost:8317/v1"
+wire_api = "responses"
+
+[notice]
+hide_full_access_warning = true
+
+[model_providers.online]
+name = "online provider"
+base_url = "https://your-provider.example.com/v1"
+env_key = "OPENAI_API_KEY"
+wire_api = "responses"
+
+[model_providers.nvidia]
+name = "NVIDIA"
+base_url = "https://integrate.api.nvidia.com/v1"
+# Set via environment or your own local secret management.
+experimental_bearer_token = "REPLACE_ME"
+
+[notice.model_migrations]
+"gpt-5.1-codex-max" = "gpt-5.3-codex"
+
+[features]
+js_repl = true
+multi_agent = true
+rmcp_client = true
+
+[experimental_multi_agent]
+default_timeout_sec = 100000
+
+[agents]
+max_threads = 6
+max_depth = 2
+
+[tui]
+status_line = [ "model-with-reasoning", "context-remaining", "current-dir" ]
+
+# MCP Servers Configuration
+[mcp_servers.exa]
+enabled = true
+url = "https://mcp.exa.ai/mcp?tools=web_search_exa,get_code_context_exa,crawling_exa,company_research_exa,linkedin_search_exa,deep_researcher_start,deep_researcher_check,web_search_advanced_exa,people_search_exa"
+startup_timeout_sec = 120
+
+[mcp_servers.github]
+url = "https://api.githubcopilot.com/mcp/"
+bearer_token_env_var = "GITHUB_TOKEN"
+startup_timeout_sec = 120
+
+[mcp_servers.gh_grep]
+enabled = true
+url = "https://mcp.grep.app"
+
+[mcp_servers.bash]
+command = "npx"
+args = ["bash-mcp"]
+startup_timeout_sec = 120
+
+[mcp_servers.bash.env]
+BASH_MCP_MAX_OUTPUT_SIZE = "102400"
+BASH_MCP_TEMP_DIR = "/tmp/bash-mcp-outputs"
+
+[mcp_servers.bash.tools.run]
+approval_mode = "approve"
+
+[mcp_servers.bash.tools.list_background]
+approval_mode = "approve"
+
+[mcp_servers.the-dev-server]
+command = "npx"
+args = ["github:thedotmack/the-dev-server-mcp"]
+startup_timeout_sec = 120
+
+# Project Trust Levels
+[projects."/path/to/your/project"]
+trust_level = "trusted"
